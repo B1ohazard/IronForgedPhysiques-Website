@@ -1,9 +1,20 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request) {
   try {
+    const resendApiKey = process.env.RESEND_API_KEY;
+
+    if (!resendApiKey) {
+      console.error("Missing RESEND_API_KEY at runtime");
+
+      return Response.json(
+        { error: "Email service not configured" },
+        { Status: 500 },
+      );
+    }
+
+    const resend = new Resend(resendApiKey);
+
     const body = await request.json();
 
     console.log("New app received");
