@@ -4,8 +4,13 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 export async function POST(request) {
   try {
     const cloudflareEnv = getCloudflareContext().env;
-    
-    const resendApiKey = process.env.RESEND_API_KEY || cloudflareEnv.RESEND_API_KEY;
+
+    console.log("process env has key:", !!process.env.RESEND_API_KEY);
+    console.log("cloudflare env keys:", Object.keys(cloudflareEnv || {}));
+    console.log("cloudflare env has key:", !!cloudflareEnv?.RESEND_API_KEY);
+
+    const resendApiKey =
+      process.env.RESEND_API_KEY || cloudflareEnv?.RESEND_API_KEY;
 
     if (!resendApiKey) {
       console.error("Missing RESEND_API_KEY at runtime");
@@ -105,14 +110,12 @@ Biggest Struggle: ${applicationForm.biggestStruggle}
     if (error) {
       console.error("Resend error:", error);
 
-      return Response.json({ error: "Email failed to send" }, 
-        { status: 500 });
+      return Response.json({ error: "Email failed to send" }, { status: 500 });
     }
 
     console.log("Email sent:", data);
 
     return Response.json({ success: true });
-
   } catch (error) {
     console.error("Apply route error:", error);
     return Response.json(
