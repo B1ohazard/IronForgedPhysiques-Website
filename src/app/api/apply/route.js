@@ -102,12 +102,14 @@ Biggest Struggle: ${applicationForm.biggestStruggle}
     if (error) {
       console.error("Resend error:", error);
 
-      return Response.json({ error: "Email failed to send" }, { status: 500 });
+      return Response.json({ error: "Email failed to send" }, 
+        { status: 500 });
     }
 
     console.log("Email sent:", data);
 
     return Response.json({ success: true });
+    
   } catch (error) {
     console.error("Apply route error:", error);
     return Response.json(
