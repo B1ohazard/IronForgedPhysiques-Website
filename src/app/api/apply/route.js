@@ -1,15 +1,18 @@
 import { Resend } from "resend";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export async function POST(request) {
   try {
-    const resendApiKey = process.env.RESEND_API_KEY;
+    const cloudflareEnv = getCloudflareContext().env;
+    
+    const resendApiKey = process.env.RESEND_API_KEY || cloudflareEnv.RESEND_API_KEY;
 
     if (!resendApiKey) {
       console.error("Missing RESEND_API_KEY at runtime");
 
       return Response.json(
         { error: "Email service not configured" },
-        { Status: 500 },
+        { status: 500 },
       );
     }
 
@@ -109,7 +112,7 @@ Biggest Struggle: ${applicationForm.biggestStruggle}
     console.log("Email sent:", data);
 
     return Response.json({ success: true });
-    
+
   } catch (error) {
     console.error("Apply route error:", error);
     return Response.json(
