@@ -5,15 +5,10 @@ export async function POST(request) {
   try {
     const cloudflareEnv = getCloudflareContext().env;
 
-    console.log("process env has key:", !!process.env.RESEND_API_KEY);
-    console.log("cloudflare env keys:", Object.keys(cloudflareEnv || {}));
-    console.log("cloudflare env has key:", !!cloudflareEnv?.RESEND_API_KEY);
-
     const resendApiKey =
       process.env.RESEND_API_KEY || cloudflareEnv?.RESEND_API_KEY;
 
     if (!resendApiKey) {
-      console.error("Missing RESEND_API_KEY at runtime");
 
       return Response.json(
         { error: "Email service not configured" },
