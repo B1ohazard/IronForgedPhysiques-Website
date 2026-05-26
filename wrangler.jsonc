@@ -5,22 +5,23 @@
   "compatibility_date": "2025-05-25",
   "compatibility_flags": [
     "nodejs_compat",
-    "global_fetch_strictly_public"
+    "nodejs_compat_populate_process_env",
+    "global_fetch_strictly_public",
   ],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "ironforgedphysiques"
-    }
+      "service": "ironforgedphysiques",
+    },
   ],
   "observability": {
     "logs": {
       "enabled": true,
-      "invocation_logs": true
-    }
-  }
+      "invocation_logs": true,
+    },
+  },
 }
