@@ -45,7 +45,7 @@ export default function Home() {
         {/* Image */}
         <div
           className="min-h-100 md:min-h-130 bg-cover bg-position-[center_10%]"
-          style={{ backgroundImage: "url('/images/cay/c1.jpg')" }}
+          style={{ backgroundImage: "url('/images/cayleigh/c1.jpg')" }}
         ></div>
       </section>
 
@@ -53,7 +53,7 @@ export default function Home() {
         {/* Second Image */}
         <div
           className="min-h-100 md:min-h-130 bg-cover bg-position-[center_10%]"
-          style={{ backgroundImage: "url('/images/cay/c2.jpg')" }}
+          style={{ backgroundImage: "url('/images/cayleigh/c2.jpg')" }}
         ></div>
 
         <div className="mt-10 flex items-center justify-center">
