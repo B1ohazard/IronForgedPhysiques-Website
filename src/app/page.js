@@ -53,13 +53,9 @@ export default function Home() {
 
         {/* Image */}
         <div
-          className="relative h-[60vh] md-h-[80] bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/about1.jpg')" }}
+          className="relative h-[60vh] md:h-[80vh] bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/about-hero.jpg')" }}
         ></div>
-        {/* <div
-          className="min-h-100 md:min-h-150 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/about1.jpg')" }}
-        ></div> */}
       </section>
 
       {/* Coaches Section */}
