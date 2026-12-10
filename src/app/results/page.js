@@ -1,65 +1,44 @@
-export default function Home() {
+import Link from "next/link";
+import PageIntro from "../../components/PageIntro";
+import ResponsivePhoto from "../../components/ResponsivePhoto";
+import ResultsGallery from "../../components/ResultsGallery";
+
+export const metadata = {
+  title: "Client Results",
+  description: "See physique transformations and competition results from Iron Forged Physiques coaching clients.",
+};
+
+export default function ResultsPage() {
   return (
-    <main className="w-screen py-5">
-      {/* Hero Content */}
-      <section className="h-screen flex items-center justify-center">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+    <main id="main-content" tabIndex={-1}>
+      <PageIntro
+        title="Client results"
+        description="Physique transformations and competition results from Iron Forged Physiques clients."
+      />
 
-          <h1 className="text-6xl md:text-8xl font-extrabold uppercase tracking-light">
-            Client Results
-          </h1>
+      <div className="mx-auto max-w-6xl space-y-10 px-4 pb-20 sm:px-6">
+        <section aria-label="Client transformations" className="grid gap-4 md:grid-cols-2">
+          <ResponsivePhoto
+            name="results-collage-1"
+            alt="Six clients’ progress shown in side-by-side physique photos"
+            className="h-auto w-full rounded-lg"
+          />
+          <ResponsivePhoto
+            name="results-collage-2"
+            alt="Six men’s training transformations shown in before-and-after photos"
+            className="h-auto w-full rounded-lg"
+          />
+        </section>
 
-          <p className="mt-6 text-xl md:text-base uppercase tracking-widest text-neutral-400">
-            Structured training · Precision nutrition · Data-driven coaching
-          </p>
+        <section aria-labelledby="gallery-heading">
+          <h2 id="gallery-heading" className="mb-4 text-2xl font-bold">Results gallery</h2>
+          <ResultsGallery photoIds={["r1", "b3", "b2", "br1", "br2", "t1"]} />
+        </section>
+
+        <div className="text-center">
+          <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
         </div>
-      </section>
-
-      <section className="min-h-screen">
-        <div className="w-screen">
-          <div className="flex flex-col md:flex-row w-full">
-            <img
-              src="/images/transformations/col1.png"
-              alt="Client Transformation 1"
-              className="block w-full md:w-1/2 h-auto"
-            />
-
-            <img
-              src="/images/transformations/col2.png"
-              alt="Client Transformation 2"
-              className="block w-full md:w-1/2 h-auto"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Results Grid */}
-      <section className="grid grid-cols-4 md:grid-cols-4 lg:grid-cols-6 ">
-        <img
-          src="/images/transformations/r1.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/b3.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/b2.jpg"
-          className="aspect-3/4 w-full object-cover "
-        />
-        <img
-          src="/images/transformations/br1.jpeg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/br2.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/t1.png"
-          className="aspect-3/4 w-full object-cover"
-        />
-      </section>
+      </div>
     </main>
   );
 }

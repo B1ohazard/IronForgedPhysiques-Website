@@ -1,28 +1,22 @@
 import Link from "next/link";
+import PageIntro from "../../components/PageIntro";
 
-export default function Home() {
+export const metadata = {
+  title: "About Us",
+  description: "Meet the coaches behind Iron Forged Physiques and learn how they build personalised training and nutrition plans.",
+};
+
+export default function AboutPage() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Content */}
-      <section className="h-screen flex items-center justify-center">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h1 className="text-6xl md:text-8xl font-extrabold uppercase tracking-light">
-            About Us 
-          </h1>
-
-          <p className="mt-6 text-xl md:text-base uppercase tracking-widest text-neutral-400">
-            Structured training · Precision nutrition · Data-driven coaching
-          </p>
-        </div>
-      </section>
+    <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-6xl px-4 pb-16 sm:px-6">
+      <PageIntro
+        title="About Us"
+        description="Structured training, precision nutrition and data-driven coaching."
+      />
 
       {/* About Us */}
       <section>
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <p className="mt-6 text-xl md:text-2xl uppercase tracking-widest text-red-900">
-            About Us
-          </p>
-
           <p className="mt-6 text-white text-lg leading-relaxed text-center">
             Iron Forged Physiques is built on one belief: real transformation is
             engineered, not guessed. We’re Sean and Cayleigh Fowles. Between
@@ -32,9 +26,9 @@ export default function Home() {
             system that produces results when you execute it.
           </p>
 
-          <p className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-900">
+          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
             The Forge System
-          </p>
+          </h2>
 
           <p className="mt-6 text-lg text-white leading-relaxed">
             We built the brand around The Forge because it describes the process
@@ -45,9 +39,9 @@ export default function Home() {
             predictable.
           </p>
 
-          <p className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-900">
+          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
             How We Coach
-          </p>
+          </h2>
 
           <p className="mt-6 text-lg text-white leading-relaxed">
             We coach with precision, not vibes. You get personalised training,
@@ -59,9 +53,9 @@ export default function Home() {
             physique you can sustain.
           </p>
 
-          <p className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-900">
+          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
             Who We Work With
-          </p>
+          </h2>
 
           <p className="mt-6 text-lg  text-white leading-relaxed">
             Iron Forged Physiques is for driven people who want standards and
@@ -73,28 +67,17 @@ export default function Home() {
             best.
           </p>
 
-          <p className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-900">
+          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
             Step Into the Forge
-          </p>
+          </h2>
 
           <p className="mt-6 text-lg  text-white leading-relaxed">
             If you’re ready to stop guessing and start executing a proven
             system, apply to work with us.
           </p>
 
-          <div className="mt-20 mb-10 flex justify-center gap-4">
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/apply"
-            >
-              Coaching Sean
-            </Link>
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/apply"
-            >
-              Coaching Cay
-            </Link>
+          <div className="mt-10">
+            <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
           </div>
         </div>
       </section>

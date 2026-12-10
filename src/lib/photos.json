@@ -1,0 +1,190 @@
+{
+  "about": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 960
+  },
+  "cayleigh-home": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 2160
+  },
+  "sean-home": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 2160
+  },
+  "packages": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "height": 1080
+  },
+  "coaches": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "height": 1078
+  },
+  "coaching-1": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 2560
+  },
+  "coaching-2": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 631
+  },
+  "coaching-3": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 1920
+  },
+  "coaching-4": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 961
+  },
+  "coaching-5": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 1920
+  },
+  "sean-1": {
+    "widths": [
+      480,
+      811
+    ],
+    "height": 1233
+  },
+  "sean-2": {
+    "widths": [
+      480,
+      686
+    ],
+    "height": 1220
+  },
+  "cayleigh-1": {
+    "widths": [
+      480,
+      816
+    ],
+    "height": 1224
+  },
+  "cayleigh-2": {
+    "widths": [
+      480,
+      816
+    ],
+    "height": 1224
+  },
+  "results-collage-1": {
+    "widths": [
+      480,
+      960,
+      1080
+    ],
+    "height": 1350
+  },
+  "results-collage-2": {
+    "widths": [
+      480,
+      960,
+      1080
+    ],
+    "height": 1350
+  },
+  "results-r1": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 969
+  },
+  "results-b1": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 1132
+  },
+  "results-b2": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 1080
+  },
+  "results-b3": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 466
+  },
+  "results-br1": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 1081
+  },
+  "results-br2": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 542
+  },
+  "results-c1": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 1080
+  },
+  "results-t1": {
+    "widths": [
+      240,
+      480,
+      720
+    ],
+    "height": 960
+  }
+}

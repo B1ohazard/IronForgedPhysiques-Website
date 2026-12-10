@@ -1,121 +1,115 @@
-import { Resend } from "resend";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { Resend } from "resend";
+import { applicationSections, validateApplication } from "../../../lib/application";
+
+const maxBodyBytes = 16 * 1024;
+const submissionIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+
+function getWorkerEnv() {
+  try {
+    return getCloudflareContext().env;
+  } catch {
+    // Plain Next.js development and Node servers read their own environment.
+    return undefined;
+  }
+}
+
+async function readApplication(request) {
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return { error: "Send the application as JSON.", status: 415 };
+  }
+
+  if (!request.body) {
+    return { error: "Enter your application details and try again.", status: 400 };
+  }
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let size = 0;
+  let text = "";
+
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      size += value.byteLength;
+      if (size > maxBodyBytes) {
+        await reader.cancel();
+        return { error: "Your application is too long. Shorten your answers and try again.", status: 413 };
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+
+    return { body: JSON.parse(text + decoder.decode()) };
+  } catch {
+    return { error: "We couldn’t read your application. Please try again.", status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 export async function POST(request) {
-  try {
-    const cloudflareEnv = getCloudflareContext().env;
+  const { body, error, status } = await readApplication(request);
+  if (error) {
+    return Response.json({ error }, { status });
+  }
 
-    const resendApiKey =
-      process.env.RESEND_API_KEY || cloudflareEnv?.RESEND_API_KEY;
+  const { application, error: validationError } = validateApplication(body);
+  if (validationError) {
+    return Response.json({ error: validationError }, { status: 400 });
+  }
 
-    if (!resendApiKey) {
-
-      return Response.json(
-        { error: "Email service not configured" },
-        { status: 500 },
-      );
-    }
-
-    const resend = new Resend(resendApiKey);
-
-    const body = await request.json();
-
-    console.log("New app received");
-
-    // Retrieve Values
-    const {
-      fullName,
-      emailAddress,
-      mobileNumber,
-      countryOfResidence,
-      age,
-      sex,
-      bodyWeight,
-      height,
-      trainingExperience,
-      nutritionApproach,
-      coachingExperience,
-      mainGoal,
-      timeline,
-      biggestStruggle,
-    } = body;
-
-    // Validation
-    if (!fullName || !emailAddress || !mobileNumber || !countryOfResidence) {
-      return Response.json(
-        { error: "Missing required fields" },
-        { status: 400 },
-      );
-    }
-
-    // Cleaned Object
-    const applicationForm = {
-      fullName: fullName.trim(),
-      emailAddress: emailAddress.trim().toLowerCase(),
-      mobileNumber: mobileNumber?.trim() || "",
-      countryOfResidence: countryOfResidence.trim(),
-      age: age?.trim() || "",
-      sex: sex?.trim(),
-      bodyWeight: bodyWeight?.trim() || "",
-      height: height?.trim() || "",
-      trainingExperience: trainingExperience?.trim(),
-      nutritionApproach: nutritionApproach?.trim(),
-      coachingExperience: coachingExperience?.trim(),
-      mainGoal: mainGoal?.trim(),
-      timeline: timeline?.trim(),
-      biggestStruggle: biggestStruggle?.trim(),
-    };
-
-    console.log("New Application", applicationForm);
-
-    console.log("About to build emailText", applicationForm.fullName);
-
-    const emailText = `
-New coaching application received
-
-BASIC DETAILS
-Full Name: ${applicationForm.fullName}
-Email Address: ${applicationForm.emailAddress}
-Mobile Number: ${applicationForm.mobileNumber}
-Country of Residence: ${applicationForm.countryOfResidence}
-Age: ${applicationForm.age}
-Sex: ${applicationForm.sex}
-
-CURRENT POSITION
-Bodyweight: ${applicationForm.bodyWeight}
-Height: ${applicationForm.height}
-Training Experience: ${applicationForm.trainingExperience}
-Nutrition Approach: ${applicationForm.nutritionApproach}
-Coaching Experience: ${applicationForm.coachingExperience}
-
-GOALS
-Main Goal: ${applicationForm.mainGoal}
-Timeline: ${applicationForm.timeline}
-Biggest Struggle: ${applicationForm.biggestStruggle}
-`;
-
-    const { data, error } = await resend.emails.send({
-      from: "Iron Forged Physiques <applications@send.ironforgedphysiques.com>",
-      to: ["sean@ironforgedphysiques.com", "cay@ironforgedphysiques.com"],
-      replyTo: applicationForm.emailAddress,
-      subject: `New Coaching Application - ${applicationForm.fullName}`,
-      text: emailText,
-    });
-
-    if (error) {
-      console.error("Resend error:", error);
-
-      return Response.json({ error: "Email failed to send" }, { status: 500 });
-    }
-
-    console.log("Email sent:", data);
-
-    return Response.json({ success: true });
-  } catch (error) {
-    console.error("Apply route error:", error);
+  const env = getWorkerEnv();
+  const apiKey = env?.RESEND_API_KEY || process.env.RESEND_API_KEY;
+  if (!apiKey) {
     return Response.json(
-      { error: "Failed to process request" },
-      { status: 500 },
+      { error: "The application form is temporarily unavailable. Please try again later." },
+      { status: 503 },
     );
   }
+
+  const submissionId = request.headers.get("x-application-id");
+  const options = submissionIdPattern.test(submissionId ?? "")
+    ? { idempotencyKey: `coaching-application/${submissionId}` }
+    : undefined;
+  const emailSections = applicationSections.map(({ title, fields }) => {
+    const answers = fields.map(({ label, name }) => `${label}: ${application[name] || "—"}`);
+    return [title.toUpperCase(), ...answers].join("\n");
+  });
+
+  try {
+    const ip = request.headers.get("cf-connecting-ip");
+    if (ip && env?.APPLICATION_RATE_LIMITER) {
+      const { success } = await env.APPLICATION_RATE_LIMITER.limit({ key: ip });
+      if (!success) {
+        return Response.json(
+          { error: "Too many recent applications. Wait a minute and try again." },
+          { status: 429, headers: { "Retry-After": "60" } },
+        );
+      }
+    }
+
+    const resend = new Resend(apiKey);
+    const { error: emailError } = await resend.emails.send({
+      from: "Iron Forged Physiques <applications@send.ironforgedphysiques.com>",
+      to: ["sean@ironforgedphysiques.com", "cay@ironforgedphysiques.com"],
+      replyTo: application.emailAddress,
+      subject: "New Iron Forged Physiques coaching application",
+      text: ["New coaching application received", ...emailSections].join("\n\n"),
+    }, options);
+
+    if (!emailError) {
+      return Response.json({ success: true });
+    }
+  } catch {
+    // Keep applicant data and provider response bodies out of application logs.
+  }
+
+  console.error("Coaching application email could not be sent.");
+  return Response.json(
+    { error: "We couldn’t send your application. Your answers are still here. Please try again." },
+    { status: 502 },
+  );
 }
