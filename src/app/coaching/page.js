@@ -1,23 +1,24 @@
-export default function Home() {
-  return (
-    <main className="min-h-scree">
-      {/* Hero Content */}
-      <section className="h-screen flex items-center justify-center">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h1 className="text-6xl md:text-8xl uppercase font-extrabold tracking-light">
-            Coaching
-          </h1>
+import Link from "next/link";
+import PageIntro from "../../components/PageIntro";
+import ResponsivePhoto from "../../components/ResponsivePhoto";
 
-          <p className="mt-6 text-xl md:text-base uppercase tracking-widest text-neutral-400">
-            Strength forged through dedication and precision
-          </p>
-        </div>
-      </section>
+export const metadata = {
+  title: "Coaching",
+  description: "Explore personalised training, nutrition and physique coaching with Iron Forged Physiques.",
+};
+
+export default function CoachingPage() {
+  return (
+    <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-6xl px-4 pb-16 sm:px-6">
+      <PageIntro
+        title="Coaching"
+        description="Structured training, precision nutrition and data-driven coaching."
+      />
 
       {/* Who we Coach */}
-      <section className="grid grid-cols-1 md:grid-cols-2 py-10 min-h-175 gap-y-10 md:gap-x-12">
+      <section className="grid grid-cols-1 md:grid-cols-2 py-8 gap-y-10 md:gap-x-12">
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="text-3xl text-red-900 font-bold uppercase text-center">
+          <h2 className="text-3xl text-red-400 font-bold uppercase text-center">
             Who We Coach
           </h2>
 
@@ -26,7 +27,7 @@ export default function Home() {
             consistency.
           </p>
 
-          <h3 className="mt-10 text-xl text-red-900 font-bold text-center">
+          <h3 className="mt-10 text-xl text-red-400 font-bold text-center">
             You’re a good fit if you:
           </h3>
 
@@ -37,7 +38,7 @@ export default function Home() {
             <li>Care about long-term progress, not quick fixes</li>
           </ul>
 
-          <h4 className="mt-5 text-xl text-red-900 font-bold text-center">
+          <h4 className="mt-5 text-xl text-red-400 font-bold text-center">
             You’re not a good fit if you:
           </h4>
 
@@ -48,20 +49,26 @@ export default function Home() {
           </ul>
         </div>
 
-        <div
-          className="min-h-100 md:min-h-130 bg-cover bg-position-[center_33%]"
-          style={{ backgroundImage: "url('/images/coaching/co1.jpg')" }}
-        ></div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="coaching-1"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-[center_33%]"
+          />
+        </div>
       </section>
 
       {/* What you Get */}
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-175 gap-4">
-        <div
-          className="min-h-100 md:min-h-130 bg-cover bg-[top-center]"
-          style={{ backgroundImage: "url('/images/coaching/co2.png')" }}
-        ></div>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="coaching-2"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-top"
+          />
+        </div>
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="text-3xl text-red-900 font-bold uppercase text-center">
+          <h2 className="text-3xl text-red-400 font-bold uppercase text-center">
             What You Get
           </h2>
 
@@ -91,9 +98,9 @@ export default function Home() {
       </section>
 
       {/* How it Works */}
-      <section className="grid grid-cols-1 md:grid-cols-2 py-10 min-h-175 gap-y-10 md:gap-x-12">
+      <section className="grid grid-cols-1 md:grid-cols-2 py-8 gap-y-10 md:gap-x-12">
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="text-3xl text-red-900 font-bold uppercase text-center">
+          <h2 className="text-3xl text-red-400 font-bold uppercase text-center">
             How It Works
           </h2>
 
@@ -102,7 +109,7 @@ export default function Home() {
             consistency.
           </p>
 
-          <h3 className="mt-10 text-xl text-red-900 font-bold text-center">
+          <h3 className="mt-10 text-xl text-red-400 font-bold text-center">
             You’re a good fit if you:
           </h3>
 
@@ -113,7 +120,7 @@ export default function Home() {
             <li>Care about long-term progress, not quick fixes</li>
           </ul>
 
-          <h4 className="mt-5 text-xl text-red-900 font-bold text-center">
+          <h4 className="mt-5 text-xl text-red-400 font-bold text-center">
             You’re not a good fit if you:
           </h4>
 
@@ -124,20 +131,26 @@ export default function Home() {
           </ul>
         </div>
 
-        <div
-          className="min-h-130 md:min-h-130 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/coaching/co3.jpg')" }}
-        ></div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="coaching-3"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+        </div>
       </section>
 
       {/* Packages Preview */}
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-175 gap-4">
-        <div
-          className="min-h-100 md:min-h-100 bg-cover bg-position-[center_65%]"
-          style={{ backgroundImage: "url('/images/coaching/co5.jpg')" }}
-        ></div>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="coaching-5"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-[center_65%]"
+          />
+        </div>
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="text-3xl text-red-900 font-bold text-center">
+          <h2 className="text-3xl text-red-400 font-bold text-center">
             Packages Preview
           </h2>
 
@@ -162,28 +175,28 @@ export default function Home() {
             </li>
           </ul>
 
-          <div className="mt-10 flex items-center justify-center">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
+              className="button-secondary"
               href="/pdf/rsapackage.pdf"
               download
             >
-              Download Our Pacakges
+              Download packages (PDF)
             </a>
           </div>
         </div>
       </section>
 
       {/* Proof + CTA */}
-      <section className="grid grid-cols-1 md:grid-cols-2 py-10 min-h-175 gap-y-10 md:gap-x-12">
+      <section className="grid grid-cols-1 md:grid-cols-2 py-8 gap-y-10 md:gap-x-12">
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="text-3xl text-red-900 font-bold text-center">Proof</h2>
+          <h2 className="text-3xl text-red-400 font-bold text-center">Proof</h2>
 
           <p className="mt-2 text-lg text-white leading-relaxed text-center">
             Multiple SA titles, countless lifestyle transformations, decades of experiences
           </p>
 
-          <h3 className="mt-10 text-xl text-red-900 font-bold uppercase text-center">
+          <h3 className="mt-10 text-xl text-red-400 font-bold uppercase text-center">
             Join The Forge
           </h3>
 
@@ -192,9 +205,10 @@ export default function Home() {
           </p>
 
           
-          <div className="mt-10 flex items-center justify-center">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
             <a
-              className="border border-white px-9 py-3 text-lg font-semibold text-white hover:bg-white hover:text-black"
+              className="button-secondary"
               href="mailto:sean@ironforgedphysiques.com"
             >
               Contact Us
@@ -202,10 +216,13 @@ export default function Home() {
           </div>
         </div>
 
-        <div
-          className="min-h-100 md:min-h-130 bg-cover bg-bottom"
-          style={{ backgroundImage: "url('/images/coaching/co4.jpg')" }}
-        ></div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="coaching-4"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-bottom"
+          />
+        </div>
       </section>
     </main>
   );

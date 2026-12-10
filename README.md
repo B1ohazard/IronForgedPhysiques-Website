@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Iron Forged Physiques
 
-## Getting Started
+A Next.js website for physique coaching, deployed to Cloudflare Workers with OpenNext. The coaching application is delivered by Resend.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use a supported Node.js LTS release (Node 22 or 24) and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Add a `RESEND_API_KEY` with permission for the verified sending domain to `.env.local` when testing live email delivery. A successful submission with a live key emails the coaching inboxes.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Cloudflare
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-## Learn More
+For local Wrangler email testing, put `RESEND_API_KEY` in `.dev.vars`. For production, configure it as a Worker secret. The configured sender is `applications@send.ironforgedphysiques.com`, which must be on a verified Resend domain. Deploy with `npm run deploy` when ready.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Worker rate-limits valid submissions by IP. Application details are only included in the email to the coaching team.

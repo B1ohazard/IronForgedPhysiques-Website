@@ -18,6 +18,13 @@
       "service": "ironforgedphysiques",
     },
   ],
+  "ratelimits": [
+    {
+      "name": "APPLICATION_RATE_LIMITER",
+      "namespace_id": "701806",
+      "simple": { "limit": 6, "period": 60 },
+    },
+  ],
   "observability": {
     "logs": {
       "enabled": true,

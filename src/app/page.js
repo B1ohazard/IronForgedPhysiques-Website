@@ -1,155 +1,100 @@
 import Link from "next/link";
+import PageIntro from "../components/PageIntro";
+import ResponsivePhoto from "../components/ResponsivePhoto";
+import ResultsGallery from "../components/ResultsGallery";
+
+const coaches = [
+  { name: "Cayleigh Fowles", route: "/team/cayleigh", photo: "cayleigh-home", position: "object-[center_20%]" },
+  { name: "Sean Fowles", route: "/team/sean", photo: "sean-home", position: "object-[center_40%]" },
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Content */}
-      <section className="h-screen flex items-center justify-center">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h1 className="text-6xl md:text-8xl font-extrabold tracking-light">
-            IRON FORGED PHYSIQUES
-          </h1>
-
-          <p className="mt-6 text-xl md:text-base uppercase tracking-widest text-neutral-400">
-            Structured training · Precision nutrition · Data-driven coaching
-          </p>
-
-          <div className="mt-10 flex justify-center gap-4">
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/team/sean"
-            >
-              Coaching Sean
-            </Link>
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/team/cayleigh"
-            >
-              Coaching Cay
-            </Link>
-          </div>
+    <main id="main-content" tabIndex={-1}>
+      <PageIntro
+        title="Iron Forged Physiques"
+        description="Structured training, precision nutrition and data-driven coaching."
+      >
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
+          <Link href="/coaching" prefetch={false} className="button-secondary">Explore coaching</Link>
         </div>
-      </section>
+      </PageIntro>
 
-      {/* About Section */}
-      <section className="grid grid-cols-1 md:grid-cols-2 ">
-        {/* Who are we?*/}
-        <div className="flex items-center">
-          <div className="mx-auto max-w-xl px-6 md:px-10">
-            <h2 className="text-2xl text-red-900 font-bold">Who Are We?</h2>
-
-            <p className="mb-6 mt-6 text-lg text-white leading-relaxed">
-              Iron Forged Physiques is a coaching brand for driven individuals
-              who want more from their training and nutrition. We combine
-              personalised coaching, real-world experience, and consistent
-              support to help you build a stronger body and mindset, without
-              extremes or guesswork. Whether your goal is confidence,
-              performance, or stepping on stage, you’re guided by coaches who
-              understand the process and support you at every stage of the
-              journey.
-            </p>
+      <div className="mx-auto max-w-6xl space-y-12 px-4 pb-16 sm:px-6 sm:pb-24">
+        <section className="grid overflow-hidden rounded-lg border border-zinc-800 md:grid-cols-2">
+          <div className="flex items-center p-6 sm:p-9">
+            <div>
+              <h2 className="text-2xl font-bold text-red-400">Who are we?</h2>
+              <p className="mt-4 leading-relaxed text-zinc-200">
+                Iron Forged Physiques is a coaching brand for driven individuals
+                who want more from their training and nutrition. We combine
+                personalised coaching, real-world experience, and consistent
+                support to help you build a stronger body and mindset, without
+                extremes or guesswork. Whether your goal is confidence,
+                performance, or stepping on stage, you’re guided by coaches who
+                understand the process and support you at every stage of the
+                journey.
+              </p>
+            </div>
           </div>
-        </div>
-
-        {/* Image */}
-        <div
-          className="relative h-[60vh] md:h-[80vh] bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/about-hero.jpg')" }}
-        ></div>
-      </section>
-
-      {/* Coaches Section */}
-      <section className="grid grid-cols-1 md:grid-cols-2 py-0.5">
-        {/* Cayleigh */}
-        <div
-          className="relative h-[70vh] md:h-[80vh] bg-cover bg-position-[center_20%] hover:scale-102 transition-transform duration-500"
-          style={{ backgroundImage: "url('/images/cay1.jpg')" }}
-        >
-          <div className="absolute inset-0 bg-black/20" />
-
-          <div className="absolute bottom-10 right-10">
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/team/cayleigh"
-            >
-              More Info
-            </Link>
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-80">
+            <ResponsivePhoto name="about" alt="" className="absolute inset-0 size-full object-cover" />
           </div>
-        </div>
+        </section>
 
-        {/* Sean */}
-        <div
-          className="relative h-[70vh] md:h-[80vh] bg-cover bg-position-[center_40%] hover:scale-102 transition-transform duration-500"
-          style={{ backgroundImage: "url('/images/sean1.jpg')" }}
-        >
-          <div className="absolute inset-0 bg-black/20" />
-
-          <div className="absolute bottom-10 right-10">
-            <Link
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/team/sean"
-            >
-              More Info
-            </Link>
+        <section aria-labelledby="coaches-heading">
+          <h2 id="coaches-heading" className="mb-4 text-2xl font-bold">Meet your coaches</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {coaches.map(({ name, route, photo, position }) => (
+              <div key={route} className="relative isolate flex aspect-[4/5] items-end overflow-hidden rounded-lg sm:aspect-square">
+                <ResponsivePhoto
+                  name={photo}
+                  alt=""
+                  sizes="(min-width: 1152px) 548px, (min-width: 640px) 50vw, 100vw"
+                  className={`absolute inset-0 -z-20 size-full object-cover ${position}`}
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 to-transparent" />
+                <div className="p-5 sm:p-7">
+                  <h3 className="mb-3 text-xl font-bold">{name}</h3>
+                  <Link href={route} prefetch={false} className="button-secondary" aria-label={`Learn more about ${name}`}>
+                    More info
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Coaches Section */}
-      <section className="py-0.5">
-        {/* Coaching Packages */}
-        <div
-          className="relative h-[60vh] md:h-[80vh] bg-cover bg-position-[center_bottom]"
-          style={{ backgroundImage: "url('/images/packages1.png')" }}
-        >
-          <div className="absolute bottom-10 right-10">
-            <a
-              className="border border-white px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-black"
-              href="/pdf/rsapackage.pdf"
-              download
-            >
-              Download Our Pacakges
-            </a>
+        <section className="relative isolate flex min-h-60 items-end overflow-hidden rounded-lg sm:min-h-80">
+          <ResponsivePhoto
+            name="packages"
+            alt=""
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            className="absolute inset-0 -z-20 size-full object-cover object-bottom"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 to-transparent" />
+          <div className="p-5 sm:p-7">
+            <h2 className="mb-3 text-2xl font-bold">Coaching packages</h2>
+            <a href="/pdf/rsapackage.pdf" download className="button-secondary">Download packages (PDF)</a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Results Grid */}
-      <section className="grid grid-cols-4 md:grid-cols-4 lg:grid-cols-6 ">
-        <img
-          src="/images/transformations/r1.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/b1.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/b2.jpg"
-          className="aspect-3/4 w-full object-cover "
-        />
-        <img
-          src="/images/transformations/br1.jpeg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/c1.jpg"
-          className="aspect-3/4 w-full object-cover"
-        />
-        <img
-          src="/images/transformations/t1.png"
-          className="aspect-3/4 w-full object-cover"
-        />
-      </section>
+        <section aria-labelledby="results-heading">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="results-heading" className="text-2xl font-bold">Client results</h2>
+            <Link href="/results" prefetch={false} className="button-secondary">See more results</Link>
+          </div>
+          <ResultsGallery photoIds={["r1", "b1", "b2", "br1", "c1", "t1"]} />
+        </section>
 
-      {/* Coaches Section */}
-      <section className="py-0.5">
-        {/* Display */}
-        <div
-          className="relative h-[40vh] md:h-[60vh] bg-cover bg-position-[center-top]"
-          style={{ backgroundImage: "url('/images/cpl1.jpg')" }}
-        ></div>
-      </section>
+        <ResponsivePhoto
+          name="coaches"
+          alt=""
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          className="aspect-[2/1] w-full rounded-lg object-cover object-top"
+        />
+      </div>
     </main>
   );
 }

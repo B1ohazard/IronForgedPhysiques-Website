@@ -1,25 +1,24 @@
 import Link from "next/link";
+import PageIntro from "../../../components/PageIntro";
+import ResponsivePhoto from "../../../components/ResponsivePhoto";
 
-export default function Home() {
+export const metadata = {
+  title: "Cayleigh Fowles",
+  description: "Meet Cayleigh Fowles, a physique coach and co-founder of Iron Forged Physiques.",
+};
+
+export default function CayleighPage() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Content */}
-      <section className="h-screen flex items-center justify-center">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h1 className="text-6xl md:text-8xl font-extrabold uppercase tracking-light">
-            Cayleigh Fowles
-          </h1>
-
-          <p className="mt-6 text-xl md:text-base uppercase tracking-widest text-neutral-400">
-            Structured training · Precision nutrition · Data-driven coaching
-          </p>
-        </div>
-      </section>
+    <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-6xl px-4 pb-16 sm:px-6">
+      <PageIntro
+        title="Cayleigh Fowles"
+        description="Structured training, precision nutrition and data-driven coaching."
+      />
 
       {/* Who am I?*/}
-      <section className="grid grid-cols-1 md:grid-cols-2 py-10 min-h-175 gap-y-10 md:gap-x-12">
+      <section className="grid grid-cols-1 md:grid-cols-2 py-8 gap-y-10 md:gap-x-12">
         <div className="flex flex-col justify-center px-6 md:px-10">
-          <h2 className="mt-6 text-2xl text-red-900 font-bold">Who Am I?</h2>
+          <h2 className="mt-6 text-2xl text-red-400 font-bold">Who Am I?</h2>
 
           <p className="mt-6 text-lg text-white leading-relaxed">
             I’m Cay - a coach, competitor, and someone who’s lived both sides of
@@ -43,22 +42,29 @@ export default function Home() {
         </div>
 
         {/* Image */}
-        <div
-          className="min-h-100 md:min-h-130 bg-cover bg-position-[center_10%]"
-          style={{ backgroundImage: "url('/images/cayleigh/c1.jpg')" }}
-        ></div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="cayleigh-1"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-[center_10%]"
+          />
+        </div>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-175 gap-4">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Second Image */}
-        <div
-          className="min-h-100 md:min-h-130 bg-cover bg-position-[center_10%]"
-          style={{ backgroundImage: "url('/images/cayleigh/c2.jpg')" }}
-        ></div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-auto md:min-h-96">
+          <ResponsivePhoto
+            name="cayleigh-2"
+            alt=""
+            className="absolute inset-0 size-full object-cover object-[center_10%]"
+          />
+        </div>
 
-        <div className="mt-10 flex items-center justify-center">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
           <a
-            className="border border-white px-9 py-3 text-lg font-semibold text-white hover:bg-white hover:text-black"
+            className="button-secondary"
             href="mailto:cay@ironforgedphysiques.com"
           >
             Contact Cayleigh
