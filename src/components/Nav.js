@@ -66,8 +66,8 @@ export default function Nav() {
                 href={href}
                 prefetch={false}
                 onClick={closeMenu}
-                aria-current={pathname === href ? "page" : undefined}
-                className="block rounded-sm px-2 py-3 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-900 hover:text-white aria-[current=page]:text-red-300 md:px-0 md:hover:bg-transparent"
+                aria-current={pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
+                className="block rounded-sm px-2 py-3 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-900 hover:text-white aria-[current]:text-red-300 md:px-0 md:hover:bg-transparent"
               >
                 {label}
               </Link>

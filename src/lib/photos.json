@@ -273,5 +273,53 @@
       904
     ],
     "height": 1205
+  },
+  "results-br3": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "height": 552
+  },
+  "ronan-npc-natural-side-2025": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "height": 1280
+  },
+  "ronan-npc-natural-2025": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "height": 1279
+  },
+  "lifestyle-georgina": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1350
+  },
+  "lifestyle-sarah": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1350
+  },
+  "lifestyle-bryce": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1348
   }
 }
