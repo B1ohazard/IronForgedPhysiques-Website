@@ -113,7 +113,7 @@ export default function Home() {
         <section aria-labelledby="results-heading">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="results-heading" className="section-title">Client results</h2>
-            <Link href="/results" prefetch={false} className="text-link">View the results gallery</Link>
+            <Link href="/results" prefetch={false} className="text-link">View all client results</Link>
           </div>
           <ResultsHighlights />
         </section>

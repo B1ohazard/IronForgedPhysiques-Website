@@ -273,5 +273,37 @@
       904
     ],
     "height": 1205
+  },
+  "ronan-npc-natural-2025": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "height": 1279
+  },
+  "lifestyle-georgina": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1350
+  },
+  "lifestyle-sarah": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1350
+  },
+  "lifestyle-bryce": {
+    "widths": [
+      320,
+      640,
+      1080
+    ],
+    "height": 1348
   }
 }
