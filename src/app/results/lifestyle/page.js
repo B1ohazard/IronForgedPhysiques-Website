@@ -21,7 +21,7 @@ export default function LifestyleResultsPage() {
       <section aria-labelledby="lifestyle-stories-heading">
         <h2 id="lifestyle-stories-heading" className="section-title">Lifestyle stories</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-6">
-          {lifestyleStories.map(({ id, name, title, result, description, photo, alt, recap }) => (
+          {lifestyleStories.map(({ id, title, result, description, photo, alt }) => (
             <article
               key={id}
               id={id}
@@ -32,7 +32,6 @@ export default function LifestyleResultsPage() {
                 <h3 id={`${id}-heading`} className="text-xl font-bold sm:text-2xl">{title}</h3>
                 <p className="mt-2 font-semibold text-red-200">{result}</p>
                 <p className="mt-3 max-w-prose leading-relaxed text-zinc-300">{description}</p>
-                <a href={recap} className="text-link mt-auto pt-4 text-sm">View {name}’s original progress post</a>
               </div>
               <ResponsivePhoto
                 name={photo}

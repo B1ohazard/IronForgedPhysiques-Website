@@ -1,27 +1,57 @@
 import ResponsivePhoto from "./ResponsivePhoto";
+import photoAssets from "../lib/photos.json";
 
-const images = {
-  r1: "A men’s physique competitor and coach posing together after a show",
-  b1: "A competitor with her trophy alongside her coach",
-  b2: "A competitor posing in profile on a bodybuilding stage",
-  b3: "A competitor posing at the South African championships",
-  br1: "A smiling competitor holding a trophy",
-  br2: "A competitor under the stage lights at the 2025 South African championships",
-  c1: "A competitor posing at the KwaZulu-Natal championships",
-  t1: "Side-by-side photos showing a client’s physique progress",
-};
+const competitionPhotos = [
+  {
+    name: "beaulah-world-championships-2026",
+    alt: "Women’s Physique athletes posing onstage at the World Championships",
+  },
+  {
+    name: "ronan-npc-natural-side-2025",
+    alt: "Ronan turning to the side onstage at the NPC Natural",
+  },
+  {
+    name: "results-c1",
+    alt: "An athlete in a green suit posing onstage at the KwaZulu-Natal Championships",
+  },
+  {
+    name: "beaulah-african-cup-pose-2026",
+    alt: "A Women’s Physique athlete in a blue suit flexing onstage at the African Cup",
+  },
+  {
+    name: "results-br2",
+    alt: "A competitor under the stage lights at the South African Championships",
+  },
+  {
+    name: "beaulah-stage-lineup-2026",
+    alt: "Two Women’s Physique competitors in a side-pose comparison onstage",
+  },
+  {
+    name: "results-br3",
+    alt: "An athlete with a medal on the KwaZulu-Natal Championships stage",
+  },
+  {
+    name: "beaulah-sa-stage-2026",
+    alt: "A Women’s Physique athlete in a red suit posing onstage at the South African Championships",
+  },
+];
 
-export default function ResultsGallery({ photoIds }) {
+export default function ResultsGallery() {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-      {photoIds.map((id) => (
-        <ResponsivePhoto
-          key={id}
-          name={`results-${id}`}
-          alt={images[id]}
-          sizes="(min-width: 1280px) 233px, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-          className="aspect-[3/4] w-full rounded-sm object-cover"
-        />
+    <div id="gallery-heading" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {competitionPhotos.map(({ name, alt }) => (
+        <a
+          key={name}
+          href={`/images/optimized/${name}-${photoAssets[name].widths.at(-1)}.webp`}
+          className="block overflow-hidden rounded-lg border border-zinc-800 focus-visible:outline-offset-[-3px]"
+        >
+          <ResponsivePhoto
+            name={name}
+            alt={alt}
+            sizes="(min-width: 1280px) 288px, (min-width: 1024px) 25vw, 50vw"
+            className="aspect-[4/5] w-full bg-zinc-900 object-contain"
+          />
+        </a>
       ))}
     </div>
   );
