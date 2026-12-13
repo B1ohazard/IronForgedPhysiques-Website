@@ -23,9 +23,21 @@ body {
 }
 
 @layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+  }
+
+  .page-title {
+    @apply text-4xl font-black tracking-tight text-balance sm:text-5xl lg:text-6xl;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+
   .button-primary,
   .button-secondary {
-    @apply inline-flex min-h-11 items-center justify-center rounded-sm border px-5 py-3 text-center text-sm font-semibold transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-3 text-center text-sm font-semibold transition-colors;
   }
 
   .button-primary {
@@ -33,6 +45,10 @@ body {
   }
 
   .button-secondary {
-    @apply border-zinc-500 bg-zinc-950/80 text-white hover:border-zinc-100 hover:bg-zinc-100 hover:text-zinc-950;
+    @apply border-zinc-600 bg-zinc-950/80 text-white hover:border-zinc-100 hover:bg-zinc-100 hover:text-zinc-950;
+  }
+
+  .text-link {
+    @apply font-medium text-red-300 underline underline-offset-4 hover:text-red-200;
   }
 }

@@ -186,5 +186,92 @@
       720
     ],
     "height": 960
+  },
+  "beaulah-start": {
+    "widths": [
+      180,
+      263
+    ],
+    "height": 444
+  },
+  "beaulah-sa-podium-2026": {
+    "widths": [
+      480,
+      960,
+      1363
+    ],
+    "height": 909
+  },
+  "beaulah-african-cup-pose-2026": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "height": 1280
+  },
+  "beaulah-kzn-podium-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 663
+  },
+  "beaulah-african-cup-podium-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 629
+  },
+  "beaulah-sa-stage-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 1493
+  },
+  "beaulah-stage-lineup-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 1493
+  },
+  "beaulah-medal-photo-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 1493
+  },
+  "beaulah-check-in-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 1493
+  },
+  "beaulah-world-championships-2026": {
+    "widths": [
+      320,
+      640,
+      1120
+    ],
+    "height": 1484
+  },
+  "beaulah-front-check-in-2026": {
+    "widths": [
+      320,
+      640,
+      904
+    ],
+    "height": 1205
   }
 }

@@ -1,85 +1,69 @@
 import Link from "next/link";
+import CoachCards from "../../components/CoachCards";
 import PageIntro from "../../components/PageIntro";
+import ResponsivePhoto from "../../components/ResponsivePhoto";
 
 export const metadata = {
-  title: "About Us",
-  description: "Meet the coaches behind Iron Forged Physiques and learn how they build personalised training and nutrition plans.",
+  title: "About Sean and Cayleigh Fowles",
+  description: "Meet the South African champions and co-founders behind the Forge System and Iron Forged Physiques online coaching.",
 };
 
 export default function AboutPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-6xl px-4 pb-16 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="site-container pb-16 sm:pb-24">
       <PageIntro
-        title="About Us"
-        description="Structured training, precision nutrition and data-driven coaching."
+        title="About Iron Forged Physiques"
+        description="We’re Sean and Cayleigh Fowles. We coach clients online, from lifestyle transformations to competitive bodybuilding and Wellness."
       />
 
-      {/* About Us */}
-      <section>
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <p className="mt-6 text-white text-lg leading-relaxed text-center">
-            Iron Forged Physiques is built on one belief: real transformation is
-            engineered, not guessed. We’re Sean and Cayleigh Fowles. Between
-            coaching clients and competing ourselves, we live inside the process
-            every day. That’s why our coaching is practical, structured, and
-            brutally outcome-driven. No hype. No generic templates. Just a
-            system that produces results when you execute it.
-          </p>
-
-          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
-            The Forge System
-          </h2>
-
-          <p className="mt-6 text-lg text-white leading-relaxed">
-            We built the brand around The Forge because it describes the process
-            perfectly. Science is the heat. Technology is the hammer. You are
-            the iron. Your plan isn’t a “set-and-forget” PDF. It’s a living
-            system. We apply the right training stimulus, set nutrition with
-            intent, track the response, and refine until progress becomes
-            predictable.
-          </p>
-
-          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
-            How We Coach
-          </h2>
-
-          <p className="mt-6 text-lg text-white leading-relaxed">
-            We coach with precision, not vibes. You get personalised training,
-            nutrition, and recovery targets built around your goal, your body,
-            your schedule, and your current constraints. We track what matters,
-            keep the process simple enough to follow, and adjust based on
-            real-world feedback, not theory. The goal isn’t just to change how
-            you look for a few weeks. It’s to build strength, discipline, and a
-            physique you can sustain.
-          </p>
-
-          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
-            Who We Work With
-          </h2>
-
-          <p className="mt-6 text-lg  text-white leading-relaxed">
-            Iron Forged Physiques is for driven people who want standards and
-            measurable outcomes. That includes lifestyle clients who want a
-            complete transformation, athletes who want performance with
-            structure, and competitors who need detail, accountability, and
-            execution at a higher level. If you’re coachable and consistent,
-            we’ll give you the tools, the plan, and the pressure to become your
-            best.
-          </p>
-
-          <h2 className="mt-10 text-xl md:text-2xl uppercase tracking-widest text-red-400">
-            Step Into the Forge
-          </h2>
-
-          <p className="mt-6 text-lg  text-white leading-relaxed">
-            If you’re ready to stop guessing and start executing a proven
-            system, apply to work with us.
-          </p>
-
-          <div className="mt-10">
-            <Link href="/apply" prefetch={false} className="button-primary">Apply for coaching</Link>
+      <section id="forge-system" className="grid items-center gap-7 md:grid-cols-[1fr_1.08fr] lg:gap-12">
+        <div>
+          <h2 className="section-title">The Forge System</h2>
+          <div className="mt-4 max-w-prose space-y-4 leading-relaxed text-zinc-300">
+            <p>
+              We built the brand around The Forge because it describes the process. Science is the heat.
+              Technology is the hammer. You are the iron.
+            </p>
+            <p>
+              For clients in full coaching, the plan evolves as you progress. We apply the right training stimulus,
+              set nutrition with intent, track the response, and adjust based on evidence from your weekly check-in.
+            </p>
+            <p>
+              Between coaching clients and competing ourselves, we live inside this process every day.
+              That experience shapes the practical systems, structure and accountability we bring to each plan.
+            </p>
           </div>
         </div>
+        <ResponsivePhoto
+          name="about"
+          alt="Iron Forged Physiques co-founders Sean and Cayleigh Fowles"
+          sizes="(min-width: 1280px) 570px, (min-width: 768px) 50vw, 100vw"
+          className="aspect-[4/3] w-full rounded-xl border border-zinc-800 object-cover"
+        />
+      </section>
+
+      <section className="my-10 grid gap-6 border-y border-zinc-800 py-8 sm:my-14 sm:grid-cols-2 sm:py-10">
+        <div>
+          <h2 className="section-title">How we coach</h2>
+          <p className="mt-3 max-w-prose leading-relaxed text-zinc-300">
+            Your training, nutrition and recovery targets are built around your goals, body, schedule and experience.
+            We use training logs, check-ins and recovery feedback to decide what to adjust and when. The goal is to
+            build strength, discipline and a physique you can sustain.
+          </p>
+        </div>
+        <div>
+          <h2 className="section-title">Who we work with</h2>
+          <p className="mt-3 max-w-prose leading-relaxed text-zinc-300">
+            We work with lifestyle clients who want a lasting transformation, athletes who want more structure,
+            and competitors who need detailed support through an off-season or contest prep.
+          </p>
+          <Link href="/coaching" prefetch={false} className="text-link mt-4 inline-block">See what coaching includes</Link>
+        </div>
+      </section>
+
+      <section id="coaches" aria-labelledby="coaches-heading">
+        <h2 id="coaches-heading" className="section-title mb-4">Meet the coaches</h2>
+        <CoachCards />
       </section>
     </main>
   );

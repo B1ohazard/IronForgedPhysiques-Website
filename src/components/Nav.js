@@ -9,8 +9,6 @@ const links = [
   ["Coaching", "/coaching"],
   ["Client Results", "/results"],
   ["About", "/about"],
-  ["Sean", "/team/sean"],
-  ["Cayleigh", "/team/cayleigh"],
 ];
 
 export default function Nav() {
@@ -34,7 +32,7 @@ export default function Nav() {
       <nav
         aria-label="Main navigation"
         onKeyDown={handleKeyDown}
-        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 px-4 sm:gap-x-4 py-3 sm:px-6"
+        className="site-container flex flex-wrap items-center justify-between gap-x-2 py-3 sm:gap-x-4"
       >
         <Link href="/" prefetch={false} onClick={closeMenu} className="shrink-0">
           <Image
@@ -43,7 +41,7 @@ export default function Nav() {
             width={311}
             height={100}
             unoptimized
-            className="h-auto w-28 sm:w-36"
+            className="h-auto w-28 brightness-150 sm:w-36"
           />
         </Link>
 

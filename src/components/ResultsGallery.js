@@ -13,13 +13,13 @@ const images = {
 
 export default function ResultsGallery({ photoIds }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
       {photoIds.map((id) => (
         <ResponsivePhoto
           key={id}
           name={`results-${id}`}
           alt={images[id]}
-          sizes="(min-width: 1152px) 180px, (min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1280px) 233px, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
           className="aspect-[3/4] w-full rounded-sm object-cover"
         />
       ))}

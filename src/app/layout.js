@@ -1,12 +1,13 @@
 import "./globals.css";
 import Nav from "../components/Nav";
+import SiteFooter from "../components/SiteFooter";
 
 export const metadata = {
   title: {
-    default: "Iron Forged Physiques",
+    default: "Online Physique Coaching | Iron Forged Physiques",
     template: "%s | Iron Forged Physiques",
   },
-  description: "Precision physique coaching with structured training, personalised nutrition and consistent support.",
+  description: "Online training and nutrition coaching for lifestyle clients and competitors with Sean and Cayleigh Fowles.",
 };
 
 export default function RootLayout({ children }) {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
         </a>
         <Nav />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

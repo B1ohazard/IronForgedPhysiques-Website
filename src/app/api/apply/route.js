@@ -1,9 +1,10 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Resend } from "resend";
-import { applicationSections, validateApplication } from "../../../lib/application";
+import { validateApplication } from "../../../lib/application";
+import { coaches } from "../../../lib/coaches";
 
 const maxBodyBytes = 16 * 1024;
-const submissionIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const submissionIdPattern = /^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i;
 
 function getWorkerEnv() {
   try {
@@ -74,10 +75,19 @@ export async function POST(request) {
   const options = submissionIdPattern.test(submissionId ?? "")
     ? { idempotencyKey: `coaching-application/${submissionId}` }
     : undefined;
-  const emailSections = applicationSections.map(({ title, fields }) => {
-    const answers = fields.map(({ label, name }) => `${label}: ${application[name] || "—"}`);
-    return [title.toUpperCase(), ...answers].join("\n");
-  });
+  const coach = coaches.find(({ id }) => id === application.coach);
+  const emailLines = [
+    "New coaching application received",
+    "",
+    `Coach requested: ${coach.name}`,
+    `Name: ${application.fullName}`,
+    `Email: ${application.emailAddress}`,
+    `Mobile: ${application.mobileNumber}`,
+    `Country: ${application.countryOfResidence}`,
+  ];
+  if (application.mainGoal) {
+    emailLines.push(`Goal or package: ${application.mainGoal}`);
+  }
 
   try {
     const ip = request.headers.get("cf-connecting-ip");
@@ -94,10 +104,10 @@ export async function POST(request) {
     const resend = new Resend(apiKey);
     const { error: emailError } = await resend.emails.send({
       from: "Iron Forged Physiques <applications@send.ironforgedphysiques.com>",
-      to: ["sean@ironforgedphysiques.com", "cay@ironforgedphysiques.com"],
+      to: [coach.email],
       replyTo: application.emailAddress,
       subject: "New Iron Forged Physiques coaching application",
-      text: ["New coaching application received", ...emailSections].join("\n\n"),
+      text: emailLines.join("\n"),
     }, options);
 
     if (!emailError) {

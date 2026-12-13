@@ -5,6 +5,7 @@ export default function ResponsivePhoto({
   alt,
   sizes = "(min-width: 768px) 50vw, 100vw",
   className = "",
+  priority = false,
 }) {
   const { widths, height } = photos[name];
   const width = widths.at(-1);
@@ -19,7 +20,8 @@ export default function ResponsivePhoto({
       sizes={sizes}
       width={width}
       height={height}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       alt={alt}
       className={className}
