@@ -314,6 +314,14 @@
     ],
     "height": 1350
   },
+  "coaches-portrait": {
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "height": 720
+  },
   "lifestyle-bryce": {
     "widths": [
       320,

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import BeaulahCaseStudy from "../../../components/BeaulahCaseStudy";
+import CompetitionResults from "../../../components/CompetitionResults";
 import PageIntro from "../../../components/PageIntro";
 import ResponsivePhoto from "../../../components/ResponsivePhoto";
 import ResultsGallery from "../../../components/ResultsGallery";
 import ResultsNavigation from "../../../components/ResultsNavigation";
-import { competitionTotals, ronanStory } from "../../../lib/clientStories";
+import { bridgetResult, competitionTotals, ronanStory } from "../../../lib/clientStories";
 import { coaches } from "../../../lib/coaches";
 
 export const metadata = {
@@ -30,14 +31,14 @@ function CompetitionRecord() {
 }
 
 function RonanCaseStudy() {
-  const { id, title, event, description, leadPhoto } = ronanStory;
+  const { id, name, description, results, leadPhoto } = ronanStory;
 
   return (
     <article id={id} aria-labelledby="ronan-heading" className="grid items-center gap-6 border-t border-zinc-800 pt-8 sm:pt-10 lg:grid-cols-[1.15fr_0.9fr] lg:gap-10">
       <div>
-        <p className="text-sm font-semibold text-red-300">{event}</p>
-        <h3 id="ronan-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h3>
+        <h3 id="ronan-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{name}</h3>
         <p className="mt-4 max-w-prose leading-relaxed text-zinc-300">{description}</p>
+        <CompetitionResults id={id} results={results} />
       </div>
       <ResponsivePhoto
         name={leadPhoto.name}
@@ -49,12 +50,35 @@ function RonanCaseStudy() {
   );
 }
 
+function BridgetResult() {
+  const { id, name, results, photo } = bridgetResult;
+
+  return (
+    <article id={id} aria-labelledby="bridget-heading" className="grid max-w-2xl grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6">
+      <ResponsivePhoto
+        name={photo.name}
+        alt={photo.alt}
+        sizes="(min-width: 640px) 160px, 80px"
+        className="h-auto w-full rounded-lg sm:row-span-2"
+      />
+      <header className="sm:self-end">
+        <h3 id="bridget-heading" className="text-xl font-bold sm:text-2xl">{name}</h3>
+        <p className="mt-1 text-sm text-zinc-300">Coached by Cayleigh</p>
+      </header>
+      <div className="col-span-2 sm:col-span-1 sm:self-start">
+        <CompetitionResults id={id} results={results} />
+        <Link href="/apply?coach=cayleigh" prefetch={false} className="text-link mt-3 inline-block text-sm">Apply for coaching with Cayleigh</Link>
+      </div>
+    </article>
+  );
+}
+
 export default function CompetitiveResultsPage() {
   return (
     <>
       <PageIntro
         title="Competitive results"
-        description="Competition wins, stage placings and the client stories behind them."
+        description="Our clients and coaches have won South African Championship titles in Women’s Physique, Body Fitness, Classic Bodybuilding and Wellness."
       />
       <ResultsNavigation current="competitive" />
 
@@ -65,6 +89,7 @@ export default function CompetitiveResultsPage() {
         <div className="space-y-8 sm:space-y-10">
           <BeaulahCaseStudy />
           <RonanCaseStudy />
+          <BridgetResult />
         </div>
       </section>
 

@@ -41,8 +41,8 @@ const coachingDetails = [
     position: "object-[center_48%]",
   },
   {
-    title: "A roadmap through each phase",
-    text: "For full coaching, your coach lays out a six-month roadmap with review points and adjusts it as you go. If you’re preparing to compete, that can cover an off-season, contest prep, posing feedback, condition checks and peak-week planning.",
+    title: "Contest prep, planned week by week",
+    text: "We work back from your target show and map the phases you need, from off-season growth to peak week. Your roadmap in Google Sheets lays out training blocks, nutrition phases, step and cardio targets, and planned deloads. Your coach reviews each check-in against the roadmap and logs changes alongside your progress, so you know what to focus on next.",
     access: "Iron Legacy and Elite Forge",
     photo: "coaching-5",
     alt: "An athlete and coaches together at a bodybuilding competition",
@@ -150,6 +150,20 @@ export default function CoachingPage() {
             </article>
           ))}
         </div>
+
+        <section id="competition-coaching" aria-labelledby="competition-coaching-heading" className="mt-8 grid gap-5 rounded-xl border border-zinc-800 border-l-red-700 bg-zinc-950 p-5 sm:mt-10 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h3 id="competition-coaching-heading" className="text-xl font-bold sm:text-2xl">South African champions across four divisions</h3>
+            <p className="mt-2 max-w-prose leading-relaxed text-zinc-300">
+              Beaulah Palha won Women’s Physique in 2025 and 2026, and Bridget Fynn won Body Fitness in 2025.
+              In 2026, Sean won the Classic Bodybuilding overall title and Cayleigh won the Wellness overall title.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/apply" prefetch={false} className="button-primary">Apply for contest prep</Link>
+            <Link href="/results/competitive" prefetch={false} className="button-secondary">View competitive results</Link>
+          </div>
+        </section>
       </section>
 
       <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">

@@ -1,21 +1,28 @@
 export const beaulahStory = {
   id: "beaulah",
-  title: "Beaulah’s transformation",
-  division: "IFBB Women’s Physique",
+  name: "Beaulah Palha",
+  results: [
+    "2025 IFBB Women’s Physique KZN Champion",
+    "2025 IFBB Women’s Physique South African Champion",
+    "2026 IFBB Women’s Physique KZN Champion",
+    "2026 IFBB Women’s Physique South African Champion",
+    "2026 IFBB Women’s Physique President Santonja African Cup Champion",
+    "2026 IFBB Women’s Physique World Championships · 8th place",
+  ],
   leadPhoto: {
     name: "beaulah-sa-podium-2026",
-    alt: "Beaulah holding her trophy on the podium at the 2026 South African Championships",
+    alt: "Beaulah Palha holding her trophy on the podium at the 2026 South African Championships",
   },
   comparison: [
     {
       name: "beaulah-start",
-      alt: "Beaulah’s original starting-point photo in a red posing suit",
+      alt: "Beaulah Palha’s original starting-point photo in a red posing suit",
       caption: "Starting point with Sean",
       detail: "December 2024",
     },
     {
       name: "beaulah-front-check-in-2026",
-      alt: "Beaulah facing forward with her hands on her hips in a 2026 check-in photo",
+      alt: "Beaulah Palha facing forward with her hands on her hips in a 2026 check-in photo",
       caption: "2026 check-in",
       detail: "During her competition season",
     },
@@ -24,12 +31,28 @@ export const beaulahStory = {
 
 export const ronanStory = {
   id: "ronan",
-  title: "Ronan · Men’s Physique Class C and Overall Winner",
-  event: "2025 NPC Natural",
+  name: "Ronan Farquharson",
   description: "Ronan worked with Sean for a full year to build the physique he brought to the NPC Natural stage. His drive and work ethic showed in his conditioning on show day.",
+  results: [
+    "2025 NPC Natural Men’s Physique Class C Winner",
+    "2025 NPC Natural Men’s Physique Overall Winner",
+  ],
   leadPhoto: {
     name: "ronan-npc-natural-2025",
-    alt: "Ronan posing in board shorts onstage at the 2025 NPC Natural",
+    alt: "Ronan Farquharson posing in board shorts onstage at the 2025 NPC Natural",
+  },
+};
+
+export const bridgetResult = {
+  id: "bridget",
+  name: "Bridget Fynn",
+  results: [
+    "2025 IFBB Women’s Body Fitness KZN Champion",
+    "2025 IFBB Women’s Body Fitness South African Champion",
+  ],
+  photo: {
+    name: "results-br1",
+    alt: "Bridget Fynn holding her 2025 South African Championships trophy",
   },
 };
 
