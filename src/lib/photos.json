@@ -314,6 +314,14 @@
     ],
     "height": 1350
   },
+  "lifestyle-sarah-side": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-sarah-back": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
   "coaches-portrait": {
     "widths": [
       480,
@@ -329,5 +337,41 @@
       1080
     ],
     "height": 1348
+  },
+  "lifestyle-nic-front": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-nic-side": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-nic-back": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-georgie-front": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-georgie-side": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-georgie-back": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-nils-front": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-nils-side": {
+    "widths": [320, 640, 1080],
+    "height": 1350
+  },
+  "lifestyle-nils-back": {
+    "widths": [320, 640, 1080],
+    "height": 1350
   }
 }
