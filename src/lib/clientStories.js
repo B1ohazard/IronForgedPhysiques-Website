@@ -63,22 +63,53 @@ export const competitionTotals = [
   { label: "Bronze medals", count: 4 },
 ];
 
+const nilsStory = {
+  id: "nils",
+  title: "Nils Von Alften",
+  result: "18 weeks of progress · 78.2 kg to 71.2 kg",
+  description: "Nils set out to lose body fat while building muscle. His check-ins show a leaner, more defined physique. Over the course of his coaching, we’ve worked through three phases.",
+  highlights: [
+    "4 weeks at maintenance",
+    "9 weeks of metabolic priming, gradually increasing food intake",
+    "16 weeks in a fat-loss phase",
+  ],
+  closing: "Next is a six-week recovery block, followed by our first muscle-building phase together. The goal is to add as much muscle as possible while keeping his conditioning in check. Nils has put in the work so far, and we have big goals for 2027.",
+  photos: { front: "lifestyle-nils-front", side: "lifestyle-nils-side", back: "lifestyle-nils-back" },
+};
+
 export const lifestyleStories = [
-  {
-    id: "georgina",
-    title: "Georgina’s year of progress",
-    result: "20 kg down in 12 months",
-    photo: "lifestyle-georgina",
-    alt: "Georgina’s front-facing progress comparison across 12 months",
-    description: "Georgina built a routine that worked through a job change, holidays and a busy social calendar. She learned how to get back to her routine after time away and keep making progress over the year.",
-  },
+  nilsStory,
   {
     id: "sarah",
-    title: "Sarah’s training around a busy life",
-    result: "24 weeks of progress",
-    photo: "lifestyle-sarah",
-    alt: "Sarah’s front-facing progress comparison across 24 weeks",
-    description: "Sarah worked towards three training sessions a week alongside full-time work, family and sport. She kept up her progress by adapting her food choices when she travelled and returning to her usual routine after holidays.",
+    title: "Sarah Pita",
+    result: "24 weeks of progress · 64.5 kg to 60.9 kg",
+    description: "Sarah made progress while working full-time, raising her son, keeping up with sport and taking holidays. We built her training and nutrition around the life she already lived.",
+    highlights: [
+      "Aimed for at least three training sessions a week",
+      "Followed a nutrition plan that fit her routine",
+      "Made flexible food choices on holiday and returned to her usual routine afterwards",
+    ],
+    closing: "Sarah put in the work week after week. A plan that left room for the things she enjoys helped her stay consistent and build habits she can stick with over the long term.",
+    photos: { front: "lifestyle-sarah", side: "lifestyle-sarah-side", back: "lifestyle-sarah-back" },
+  },
+];
+
+export const featuredLifestyleTransformations = [
+  {
+    id: "nic",
+    name: "Nic",
+    duration: "15 months",
+    startWeight: "107 kg",
+    checkInWeight: "84.25 kg",
+    photos: { front: "lifestyle-nic-front", side: "lifestyle-nic-side", back: "lifestyle-nic-back" },
+  },
+  {
+    id: "georgie",
+    name: "Georgie",
+    duration: "15 months",
+    startWeight: "104.7 kg",
+    checkInWeight: "81.1 kg",
+    photos: { front: "lifestyle-georgie-front", side: "lifestyle-georgie-side", back: "lifestyle-georgie-back" },
   },
 ];
 
@@ -121,8 +152,8 @@ export const resultCategories = [
     label: "Lifestyle",
     title: "Lifestyle results",
     href: "/results/lifestyle",
-    photo: lifestyleStories[0].photo,
-    alt: lifestyleStories[0].alt,
+    photo: nilsStory.photos.front,
+    alt: `${nilsStory.title}’s front-facing comparison across 18 weeks`,
     description: "Client stories and before-and-after photos.",
     photoClassName: "object-contain",
   },
