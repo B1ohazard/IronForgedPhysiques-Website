@@ -9,11 +9,12 @@ export const coachingPackages = [
     type: "Complete coaching",
     price: "R1,500",
     cadence: "per month",
-    fit: "For lifestyle clients and competitors who want ongoing training, nutrition and feedback.",
+    fit: "Full coaching for lifestyle clients and physique athletes. For competitors, we build your season around your division, current condition and target show.",
     highlights: [
       "Custom training in the app and coach-managed nutrition in Google Sheets",
-      "Weekly check-ins, ongoing adjustments and a six-month roadmap",
-      "Contest prep, posing feedback and peak-week support where relevant",
+      "Six-month roadmap with phase goals, weekly targets and review points",
+      "Weekly check-ins using bodyweight trends, progress photos, training performance and recovery to guide adjustments",
+      "Contest prep with posing feedback, condition checks, peak-week planning and extra check-ins when needed",
     ],
   },
   {

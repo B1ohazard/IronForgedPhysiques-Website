@@ -1,19 +1,21 @@
 import Link from "next/link";
+import CompetitionResults from "./CompetitionResults";
 import ResponsivePhoto from "./ResponsivePhoto";
 import { beaulahStory } from "../lib/clientStories";
 
 export default function BeaulahCaseStudy() {
-  const { id, title, division, comparison } = beaulahStory;
+  const { id, name, comparison, results } = beaulahStory;
 
   return (
     <article id={id} aria-labelledby="beaulah-heading">
       <div id="beaulah-comparison" className="grid items-center gap-5 lg:grid-cols-[0.65fr_1.35fr] lg:gap-10">
         <header>
-          <p className="text-sm font-semibold text-red-300">{division} · Coached by Sean</p>
-          <h3 id="beaulah-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h3>
+          <p className="text-sm font-semibold text-red-300">Coached by Sean</p>
+          <h3 id="beaulah-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{name}</h3>
           <p id="beaulah-comparison-heading" className="mt-3 max-w-prose leading-relaxed text-zinc-300">
             A side-by-side look at Beaulah’s starting point in December 2024 and a front-facing check-in from her 2026 competition season.
           </p>
+          <CompetitionResults id={id} results={results} />
           <Link href="/apply?coach=sean" prefetch={false} className="text-link mt-5 inline-block">Apply for coaching with Sean</Link>
         </header>
 

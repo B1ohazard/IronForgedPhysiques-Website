@@ -8,7 +8,7 @@ const competitionPhotos = [
   },
   {
     name: "ronan-npc-natural-side-2025",
-    alt: "Ronan turning to the side onstage at the NPC Natural",
+    alt: "Ronan Farquharson turning to the side onstage at the NPC Natural",
   },
   {
     name: "results-c1",
@@ -20,7 +20,7 @@ const competitionPhotos = [
   },
   {
     name: "results-br2",
-    alt: "A competitor under the stage lights at the South African Championships",
+    alt: "Bridget Fynn holding up her trophy onstage at the 2025 South African Championships",
   },
   {
     name: "beaulah-stage-lineup-2026",
@@ -28,7 +28,7 @@ const competitionPhotos = [
   },
   {
     name: "results-br3",
-    alt: "An athlete with a medal on the KwaZulu-Natal Championships stage",
+    alt: "Bridget Fynn onstage with her medal at the 2025 KwaZulu-Natal Championships",
   },
   {
     name: "beaulah-sa-stage-2026",
